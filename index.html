@@ -192,6 +192,32 @@
         @media (max-width: 640px) { .pos-payment-strip { align-items: stretch; flex-direction: column; } .pos-payment-strip select { width: 100%; min-width: 0; } .pos-cart-scroll { max-height: 360px; } }
         @media (max-width: 1024px) { .app-sidebar { width: 15.5rem; } .app-topbar { padding: 16px 22px; } .workspace-scroll { padding: 22px; } }
         @media (max-width: 760px) { .app-sidebar { width: 4.75rem; } .app-brand { margin: 12px 8px; padding: 6px; } .app-brand-logo { height: 48px; padding: 3px; } .app-sidebar nav { padding: 12px 8px; } .app-sidebar nav > p, .app-sidebar .sidebar-link span:last-child, .app-sidebar > div:last-child > div > div { display: none; } .app-sidebar .sidebar-link { justify-content: center; padding: 12px 4px; } .app-sidebar .sidebar-link span:first-child { margin-right: 0; } .app-sidebar > div:last-child { padding: 8px; } .app-sidebar > div:last-child > div { justify-content: center; padding: 10px; } .app-topbar { padding: 12px 14px; } .topbar-company { display: none; } .topbar-session { padding: 8px 10px; gap: 10px !important; } .topbar-session > div:nth-child(2) { display: none; } .clock-toggle button { padding: 5px 6px; font-size: 9px; } .workspace-scroll { padding: 16px; } .pos-screen .pos-heading { align-items: flex-start; gap: 12px; } .pos-screen .pos-heading > div:last-child { flex-wrap: wrap; justify-content: flex-end; } }
+        .vr-product-select-wrap{position:relative;width:100%;z-index:20}
+        .vr-product-input-row{display:flex;gap:7px;align-items:center}
+        .vr-product-input-row #vr-product{min-width:0;flex:1}
+        .vr-product-picker-toggle{width:46px;height:48px;flex:0 0 46px;border:1px solid #bfdbfe;border-radius:13px;background:linear-gradient(145deg,#eff6ff,#dbeafe);color:#0756a4;font-size:21px;font-weight:900;box-shadow:0 3px 10px #1d4ed812;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+        .vr-product-picker-toggle:hover{transform:translateY(-2px);box-shadow:0 7px 16px #1d4ed82b;background:#dbeafe}
+        .vr-product-picker{position:absolute;top:calc(100% + 9px);left:0;right:0;z-index:1000;padding:12px;border:1px solid #cbdff5;border-radius:17px;background:rgba(255,255,255,.98);box-shadow:0 18px 48px rgba(15,40,75,.2);transform-origin:top center;animation:vrPickerIn .18s ease-out;backdrop-filter:blur(12px)}
+        .vr-product-picker[hidden]{display:none}
+        @keyframes vrPickerIn{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+        .vr-product-picker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:#173c68}
+        .vr-product-picker-head strong{display:block;font-size:13px;font-weight:900}
+        .vr-product-picker-head small{display:block;margin-top:2px;font-size:10px;color:#7b91aa}
+        .vr-product-picker-head button{width:28px;height:28px;border-radius:9px;background:#f1f5f9;color:#64748b;font-weight:900}
+        .vr-product-picker-search{width:100%;height:39px;padding:0 12px;border:1px solid #d7e3f1;border-radius:10px;background:#f8fbff;outline:none;font-size:12px;margin-bottom:10px}
+        .vr-product-picker-search:focus{border-color:#60a5fa;box-shadow:0 0 0 3px #dbeafe}
+        .vr-product-picker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:260px;overflow:auto;padding:2px}
+        .vr-product-picker-card{display:flex;align-items:center;gap:9px;min-width:0;padding:9px;border:1px solid #e1eaf4;border-radius:12px;background:#fff;text-align:left;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+        .vr-product-picker-card:hover{transform:translateY(-2px);border-color:#8dbcf0;box-shadow:0 6px 14px rgba(30,90,150,.1)}
+        .vr-product-picker-card:active{transform:scale(.98)}
+        .vr-product-picker-thumb{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:#eff6ff;color:#3974ad;font-size:17px}
+        .vr-product-picker-thumb img{width:100%;height:100%;object-fit:cover}
+        .vr-product-picker-info{min-width:0;display:block}
+        .vr-product-picker-info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#243f60}
+        .vr-product-picker-info small{display:block;margin-top:3px;font-size:10px;color:#0b8b63;font-weight:800}
+        .vr-product-picker-empty{grid-column:1/-1;padding:18px;text-align:center;color:#7b91aa;font-size:12px}
+        @media(max-width:640px){.vr-product-picker-grid{grid-template-columns:1fr;max-height:230px}.vr-product-picker{left:-2px;right:-2px}.vr-product-picker-toggle{width:43px;flex-basis:43px}}
+
     </style>
 </head>
 <body class="flex h-screen overflow-hidden main-container">
@@ -441,7 +467,7 @@
                         <h2 class="text-2xl font-black text-slate-800 tracking-tight">PONTO DE VENDA (POS)</h2>
                         <p class="text-sm text-slate-500 font-medium">Gestão de Venda Rápida & Controlo de Caixa</p>
                         <div class="mt-3 inline-flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2">
-                            <span class="text-[10px] font-black uppercase tracking-wider text-emerald-600">Valor diário · vendas</span>
+                            <span class="text-[10px] font-black uppercase tracking-wider text-emerald-600">Saldo diário disponível (após despesas)</span>
                             <strong id="vr-daily-total" class="text-lg font-black text-emerald-800">0 Kz</strong>
                         </div>
                     </div>
@@ -476,8 +502,21 @@
                             <div class="grid grid-cols-12 gap-4 items-end">
                                 <div class="col-span-12 md:col-span-5">
                                     <label class="block text-xs font-bold text-slate-500 uppercase mb-1 ml-1">📦 Produto</label>
-                                    <input list="vr-products" id="vr-product" onchange="findProductPrice()" class="w-full h-12 px-4 bg-slate-50 border-2 border-slate-200 rounded-xl font-bold outline-none focus:border-blue-500 transition-all" placeholder="Produto...">
-                                    <datalist id="vr-products"></datalist>
+                                    <div class="vr-product-select-wrap">
+                                        <div class="vr-product-input-row">
+                                            <input list="vr-products" id="vr-product" onchange="findProductPrice()" class="w-full h-12 px-4 bg-slate-50 border-2 border-slate-200 rounded-xl font-bold outline-none focus:border-blue-500 transition-all" placeholder="Pesquisar ou escolher produto...">
+                                            <button type="button" id="vr-product-picker-toggle" class="vr-product-picker-toggle" onclick="toggleVRProductPicker()" aria-label="Mostrar produtos" aria-expanded="false" title="Escolher produto">▦</button>
+                                        </div>
+                                        <datalist id="vr-products"></datalist>
+                                        <div id="vr-product-picker" class="vr-product-picker" aria-label="Escolher produto" hidden>
+                                            <div class="vr-product-picker-head">
+                                                <div><strong>Escolher produto</strong><small id="vr-product-picker-count">Catálogo disponível</small></div>
+                                                <button type="button" onclick="toggleVRProductPicker(false)" aria-label="Fechar lista">✕</button>
+                                            </div>
+                                            <input id="vr-product-picker-search" class="vr-product-picker-search" type="search" placeholder="Pesquisar no catálogo..." autocomplete="off">
+                                            <div id="vr-product-picker-grid" class="vr-product-picker-grid"></div>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="col-span-4 md:col-span-3">
                                     <label class="block text-xs font-bold text-slate-500 uppercase mb-1 ml-1">💰 Preço</label>
@@ -485,10 +524,10 @@
                                 </div>
                                 <div class="col-span-4 md:col-span-2">
                                     <label class="block text-xs font-bold text-slate-500 uppercase mb-1 ml-1">🔢 Qtd</label>
-                                    <input type="number" id="vr-qty" value="1" min="1" class="w-full h-12 px-3 text-center bg-blue-50 border-2 border-blue-100 rounded-xl font-black text-blue-700">
+                                    <input type="number" id="vr-qty" value="" min="1" step="1" inputmode="numeric" onchange="tryAutoRegisterVRSale()" onkeydown="if(event.key==='Enter'){event.preventDefault();tryAutoRegisterVRSale();}" class="w-full h-12 px-3 text-center bg-blue-50 border-2 border-blue-100 rounded-xl font-black text-blue-700" placeholder="Qtd">
                                 </div>
                                 <div class="col-span-4 md:col-span-2">
-                                    <button onclick="addToVRCart()" class="w-full h-12 bg-blue-600 text-white rounded-xl font-bold shadow-lg text-xl hover:bg-blue-700 transition-all">+</button>
+                                    <div id="vr-auto-status" class="w-full min-h-12 flex items-center justify-center rounded-xl bg-emerald-50 border border-emerald-200 px-2 text-center text-[10px] font-black text-emerald-700">VENDA AUTOMÁTICA</div>
                                 </div>
                             </div>
                         </div>
@@ -513,7 +552,7 @@
                                         <span class="text-xs font-bold text-slate-400 uppercase">Total</span>
                                         <span id="vr-total-display" class="block text-3xl font-black text-slate-800 tracking-tight">0 Kz</span>
                                     </div>
-                                    <button onclick="finalizeVRSale()" class="h-14 px-8 bg-emerald-500 hover:bg-emerald-600 text-white font-black rounded-xl shadow-xl transition-all">FINALIZAR</button>
+                                    <span class="h-14 px-5 flex items-center text-xs font-black uppercase text-emerald-700 bg-emerald-100 rounded-xl">Registo automático</span>
                                 </div>
                             </div>
                         </div>
@@ -523,8 +562,17 @@
                         <div class="pos-side-panel glass-panel p-5 bg-white shadow-lg border-l-4 border-rose-500">
                             <h3 class="font-bold text-slate-700 mb-4 flex items-center gap-2">📉 Despesas do Dia</h3>
                             <div class="grid grid-cols-2 gap-2 mb-4">
-                                <input type="text" id="vr-expense-type" placeholder="O que pagou?" class="w-full h-10 px-3 bg-slate-50 border rounded-lg text-sm">
-                                <input type="number" id="vr-expense-price" placeholder="Valor Kz" class="w-full h-10 px-3 bg-slate-50 border rounded-lg text-sm">
+                                <select id="vr-expense-category" class="col-span-2 w-full h-10 px-3 bg-slate-50 border rounded-lg text-sm" aria-label="Categoria da despesa">
+                                    <option value="Alimentação">Alimentação</option>
+                                    <option value="Água e energia">Água e energia</option>
+                                    <option value="Internet e comunicações">Internet e comunicações</option>
+                                    <option value="Transporte">Transporte</option>
+                                    <option value="Manutenção">Manutenção</option>
+                                    <option value="Outros serviços">Outros serviços</option>
+                                    <option value="Outras despesas">Outras despesas</option>
+                                </select>
+                                <input type="text" id="vr-expense-type" placeholder="Descrição / fornecedor" class="w-full h-10 px-3 bg-slate-50 border rounded-lg text-sm">
+                                <input type="number" id="vr-expense-price" min="0.01" step="0.01" placeholder="Valor Kz" class="w-full h-10 px-3 bg-slate-50 border rounded-lg text-sm">
                             </div>
                             <button onclick="addExpense()" class="w-full py-2 bg-rose-500 text-white font-bold rounded-lg text-sm hover:bg-rose-600 transition-all mb-4">REGISTAR SAÍDA</button>
                             
@@ -2797,14 +2845,166 @@ function renderVrSelectedProduct(product) {
     container.classList.add('visible');
 }
 
-function findProductPrice() { 
-    const p = products.find(x => x.name === document.getElementById('vr-product').value); 
-    if(p) document.getElementById('vr-price').value = p.price;
-    renderVrSelectedProduct(p); 
+function toggleVRProductPicker(force) {
+    const panel = document.getElementById('vr-product-picker');
+    const toggle = document.getElementById('vr-product-picker-toggle');
+    const search = document.getElementById('vr-product-picker-search');
+    if (!panel) return;
+    const open = typeof force === 'boolean' ? force : panel.hidden;
+    panel.hidden = !open;
+    if (toggle) {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open ? '✕' : '▦';
+    }
+    if (open) {
+        renderVRProductPicker('');
+        if (search) { search.value = ''; setTimeout(() => search.focus(), 30); }
+    }
+}
+function renderVRProductPicker(query) {
+    const grid = document.getElementById('vr-product-picker-grid');
+    const count = document.getElementById('vr-product-picker-count');
+    if (!grid) return;
+    const term = String(query || '').trim().toLocaleLowerCase('pt');
+    const available = products.filter(p => p && p.name && (!term || String(p.name).toLocaleLowerCase('pt').includes(term)))
+        .sort((a,b) => String(a.name).localeCompare(String(b.name),'pt'));
+    if (count) count.textContent = available.length + (available.length === 1 ? ' produto' : ' produtos');
+    grid.replaceChildren();
+    if (!available.length) {
+        const empty = document.createElement('div');
+        empty.className = 'vr-product-picker-empty';
+        empty.textContent = 'Nenhum produto encontrado.';
+        grid.appendChild(empty);
+        return;
+    }
+    available.forEach(product => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'vr-product-picker-card';
+        card.setAttribute('aria-label','Seleccionar '+product.name);
+        const thumb = document.createElement('span');
+        thumb.className = 'vr-product-picker-thumb';
+        const imageSrc = getSafeProductImageSrc(product.img);
+        if (imageSrc) {
+            const img = document.createElement('img');
+            img.src = imageSrc; img.alt = ''; img.loading = 'lazy';
+            thumb.appendChild(img);
+        } else thumb.textContent = '📦';
+        const info = document.createElement('span');
+        info.className = 'vr-product-picker-info';
+        const title = document.createElement('strong'); title.textContent = product.name;
+        const price = document.createElement('small');
+        price.textContent = (Number(product.price)||0).toLocaleString('pt-AO') + ' Kz';
+        info.append(title,price);
+        card.append(thumb,info);
+        card.addEventListener('click', () => {
+            const input = document.getElementById('vr-product');
+            if (input) {
+                input.value = product.name;
+                findProductPrice();
+                toggleVRProductPicker(false);
+                input.focus();
+            }
+        });
+        grid.appendChild(card);
+    });
+}
+document.addEventListener('input', event => {
+    if (event.target?.id === 'vr-product-picker-search') renderVRProductPicker(event.target.value);
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        const panel = document.getElementById('vr-product-picker');
+        if (panel && !panel.hidden) toggleVRProductPicker(false);
+    }
+});
+document.addEventListener('click', event => {
+    const wrap = document.querySelector('.vr-product-select-wrap');
+    const panel = document.getElementById('vr-product-picker');
+    if (wrap && panel && !panel.hidden && !wrap.contains(event.target)) toggleVRProductPicker(false);
+});
+
+const heliProductImageJobs = new Map();
+// Imagens automáticas/aleatórias foram desactivadas: cada produto deve ter a sua fotografia real carregada pelo administrador.
+function getSafeProductImageSrc(image) {
+    const source = String(image || '').trim();
+    // Apenas fotografias carregadas e convertidas pelo próprio sistema são consideradas válidas.
+    return /^data:image\/webp;base64,/i.test(source) ? source : '';
+}
+
+function productImageMarkup(image, label = 'Produto', className = 'product-thumb') {
+    const source = getSafeProductImageSrc(image);
+    if (!source) return `<span class="${className}" aria-label="Sem imagem do produto">📦</span>`;
+    return `<span class="${className}"><img src="${escapeChatHtml(source)}" alt="${escapeChatHtml(String(label))}"></span>`;
+}
+
+function renderVrSelectedProduct(product) {
+    const container = document.getElementById('vr-selected-product');
+    const thumb = document.getElementById('vr-selected-product-thumb');
+    const name = document.getElementById('vr-selected-product-name');
+    if (!container || !thumb || !name) return;
+    if (!product) {
+        container.classList.remove('visible');
+        thumb.innerHTML = '📦';
+        name.innerText = '';
+        return;
+    }
+    const source = getSafeProductImageSrc(product.img);
+    thumb.innerHTML = source ? `<img src="${escapeChatHtml(source)}" alt="${escapeChatHtml(String(product.name))}">` : '📦';
+    name.innerText = product.name;
+    container.classList.add('visible');
+}
+
+let vrAutoSaleInProgress = false;
+function setVRAutoStatus(text, error = false) {
+    const node = document.getElementById('vr-auto-status');
+    if (node) {
+        node.textContent = text;
+        node.className = 'w-full min-h-12 flex items-center justify-center rounded-xl px-2 text-center text-[10px] font-black ' + (error ? 'bg-rose-50 border border-rose-200 text-rose-700' : 'bg-emerald-50 border border-emerald-200 text-emerald-700');
+    }
+}
+function findProductPrice() {
+    const p = products.find(x => x.name === document.getElementById('vr-product').value);
+    if (p) document.getElementById('vr-price').value = p.price;
+    renderVrSelectedProduct(p);
+    if (p?.id && window.HELI_USER) refreshCurrentProductStock(p).catch(error => console.warn('[Stock] Consulta:', error.message || error));
+    tryAutoRegisterVRSale();
+}
+async function tryAutoRegisterVRSale() {
+    if (vrAutoSaleInProgress) return;
+    const name = document.getElementById('vr-product')?.value?.trim();
+    const price = Number(document.getElementById('vr-price')?.value);
+    const qtyRaw = document.getElementById('vr-qty')?.value;
+    const qty = Number(qtyRaw);
+    if (!name || !qtyRaw || !Number.isInteger(qty) || qty < 1 || !Number.isFinite(price) || price <= 0) return;
+    const product = products.find(p => p.name === name);
+    if (!product) { setVRAutoStatus('SELECCIONE UM PRODUTO VÁLIDO', true); return; }
+    const method = document.getElementById('vr-payment-method')?.value;
+    if (!method) { setVRAutoStatus('SELECCIONE O PAGAMENTO', true); return; }
+    vrAutoSaleInProgress = true;
+    setVRAutoStatus('A REGISTAR VENDA…');
+    try {
+        vrCart = [{ name, price, qty, total: price * qty, img: product.img || '', productId: product.id || null }];
+        await finalizeVRSale();
+        if (vrCart.length === 0) {
+            document.getElementById('vr-product').value = '';
+            document.getElementById('vr-price').value = '';
+            document.getElementById('vr-qty').value = '';
+            renderVrSelectedProduct(null);
+            document.getElementById('vr-product').focus();
+            setVRAutoStatus('VENDA REGISTADA ✓');
+        } else {
+            setVRAutoStatus('VENDA NÃO CONCLUÍDA · VERIFIQUE O AVISO', true);
+        }
+    } catch (error) {
+        console.error('[POS automático]', error);
+        setVRAutoStatus(error.message || 'FALHA AO REGISTAR', true);
+        alert('A venda não foi concluída: ' + (error.message || error));
+    } finally { vrAutoSaleInProgress = false; }
 }
 
 // 1. ADICIONADO O AGRUPAMENTO E SOMA DE QUANTIDADES
-function addToVRCart() {
+async async function addToVRCart() {
     const name = document.getElementById('vr-product').value;
     const price = parseFloat(document.getElementById('vr-price').value);
     const qty = parseInt(document.getElementById('vr-qty').value);
@@ -2814,10 +3014,13 @@ function addToVRCart() {
         const itemExistente = vrCart.find(item => item.name === name);
         const product = products.find(p => p.name === name);
         const qtyNoCarrinho = itemExistente ? itemExistente.qty : 0;
-        if (product && (parseInt(product.stock) || 0) < qtyNoCarrinho + qty) {
-            return alert(`Stock insuficiente para ${name}. Disponivel: ${product.stock}`);
+        if (product?.id && product.track_stock !== false && window.HELI_USER) {
+            try { await refreshCurrentProductStock(product); }
+            catch (error) { return alert('Não foi possível confirmar o stock online: ' + (error.message || error)); }
         }
-        
+        if (product && product.track_stock !== false && (parseFloat(product.stock) || 0) < qtyNoCarrinho + qty) {
+            return alert(`Stock insuficiente para ${name}. Disponível neste local: ${product.stock || 0}`);
+        }
         if (itemExistente) {
             // Se já existe, soma a quantidade ao que lá está
             itemExistente.qty += qty;
@@ -2825,7 +3028,7 @@ function addToVRCart() {
             if (!itemExistente.img && product?.img) itemExistente.img = product.img;
         } else {
             // Se não existe, adiciona como nova linha
-            vrCart.push({ name: name, price: price, qty: qty, total: price * qty, img: product?.img || '' });
+            vrCart.push({ name: name, price: price, qty: qty, total: price * qty, img: product?.img || '', productId: product?.id || null });
         }
         
         renderVRCart();
