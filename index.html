@@ -246,19 +246,23 @@
 
         <nav class="flex-1 px-6 space-y-2 overflow-y-auto py-6">
             <p class="text-xs font-bold text-slate-400 uppercase tracking-wider px-4 mb-3">Departamentos Heligrafes</p>
+            <div onclick="showTab('tabacaria')" class="sidebar-link active" id="btn-tabacaria"><span class="text-xl mr-3 opacity-90">⚡</span> <span>VENDA DIÁRIA</span></div>
             <div onclick="showTab('academico')" class="sidebar-link" id="btn-academico"><span class="text-xl mr-3 opacity-90">🎓</span> <span>Trabalho Académico</span></div>
             <div onclick="showTab('tshirts')" class="sidebar-link" id="btn-tshirts"><span class="text-xl mr-3 opacity-90">👕</span> <span>T-Shirts & Brindes</span></div>
-            <div onclick="showTab('tabacaria')" class="sidebar-link active" id="btn-tabacaria"><span class="text-xl mr-3 opacity-90">⚡</span> <span>VENDA DIÁRIA</span></div>
-            <div onclick="showTab('outros')" class="sidebar-link" id="btn-outros"><span class="text-xl mr-3 opacity-90">📦</span> <span>Papelaria & Decoração</span></div>
             
-            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider px-4 mt-8 mb-3">Administração</p>
+            
+            <p id="heli-admin-nav-heading" class="text-xs font-bold text-slate-400 uppercase tracking-wider px-4 mt-8 mb-3">Administração</p>
             <div onclick="verificarAdmin('gestao-produtos')" class="sidebar-link" id="btn-gestao-produtos"><span class="text-xl mr-3 opacity-90">🛍️</span> <span>Gestão & Venda de Produtos</span></div>
             <div onclick="showTab('impressao')" class="sidebar-link" id="btn-impressao"><span class="text-xl mr-3 opacity-90">🖨️</span> <span>Área de Impressão</span></div>
             <div onclick="showTab('rh')" class="sidebar-link" id="btn-rh"><span class="text-xl mr-3 opacity-90">👥</span> <span>RH & Salários</span></div>
             <div onclick="verificarAdmin('stocks')" class="sidebar-link" id="btn-stocks"><span class="text-xl mr-3 opacity-90">🏭</span> <span>Gestão de Stocks</span></div>
             <div onclick="showTab('chat')" class="sidebar-link" id="btn-chat"><span class="text-xl mr-3 opacity-90">💬</span> <span>Chat Interno</span></div>
+            <div onclick="openDailyTasks()" class="sidebar-link" id="btn-daily-tasks"><span class="text-xl mr-3 opacity-90">📋</span> <span>Trabalhos do Dia</span></div>
+            <div onclick="openHeliOrdersList()" class="sidebar-link" id="btn-heli-orders-list"><span class="text-xl mr-3 opacity-90">🧾</span> <span>Lista de Encomendas</span></div>
             <div onclick="verificarAdmin('relatorios')" class="sidebar-link" id="btn-relatorios"><span class="text-xl mr-3 opacity-90">📈</span> <span>Relatórios & Análise</span></div>
             <div onclick="verificarAdmin('historico')" class="sidebar-link" id="btn-historico"><span class="text-xl mr-3 opacity-90">📊</span> <span>Histórico & Backup</span></div>
+            <div class="sidebar-link" id="btn-admin-panel" style="display:none" role="button" tabindex="0"><span class="text-xl mr-3 opacity-90">🛡️</span> <span>Painel de Administração</span></div>
+            <div class="sidebar-link" id="btn-live-sales" style="display:none" role="button" tabindex="0"><span class="text-xl mr-3 opacity-90">📡</span> <span>Vendas em tempo real</span></div>
         </nav>
         
         <div class="p-6">
