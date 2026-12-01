@@ -1550,6 +1550,10 @@ window.onload = function() {
             return product.id;
         }
         async function refreshCurrentProductStock(product) {
+            if (window.HELI_OFFLINE_MODE) {
+                const quantity = Number(product?.stock || 0);
+                return { location: null, quantity };
+            }
             if (!product || !window.heliSupabase || !window.HELI_ORG?.id) throw new Error('Produto ainda não está ligado ao catálogo online.');
             const location = resolveCurrentStockLocation();
             if (!location) throw new Error('O local deste caixa não está associado à sua conta. Confirme o local da sessão.');
