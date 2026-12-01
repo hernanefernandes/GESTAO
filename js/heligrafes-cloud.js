@@ -427,5 +427,20 @@ async function boot(){
  if(session?.user){sessionStorage.removeItem('heli_login_refresh_user_v1');await launch(session.user);}else message('Introduza o e-mail e a palavra-passe para entrar.');
 }
 window.checkPermission=async function(text){if(!identity)return false;const ok=window.HELI_HAS_ROLE('owner','admin');if(!ok)alert(text||'Não tem permissão para esta operação.');return ok;};
-originalOnload=window.onload;window.onload=null;boot();
+originalOnload=window.onload;window.onload=null;
+function bootLocal(){
+ window.HELI_OFFLINE_MODE=true;
+ window.HELI_USER={id:'local-owner',email:'local@heligrafes.invalid'};
+ window.HELI_PROFILE={user_id:'local-owner',organization_id:'local-heligrafes',full_name:'Administrador local',email:'local@heligrafes.invalid',is_active:true};
+ window.HELI_ORG={id:'local-heligrafes',name:'Grupo Heligrafes',legal_name:'Grupo Heligrafes, LDA',currency_code:'AOA',timezone:'Africa/Luanda'};
+ window.HELI_ROLES=[{id:'local-owner-role',code:'owner',name:'Administrador'}];
+ window.HELI_LOCATIONS=[];window.HELI_ALLOWED_LOCATIONS=[];window.HELI_DEFAULT_LOCATION_ID=null;window.HELI_DEFAULT_LOCATION_NAME='';
+ window.HELI_HAS_ROLE=(...codes)=>codes.includes('owner')||codes.includes('admin');
+ window.HELI_CAN_CLOUD_SYNC=()=>false;window.HELI_LOGIN_SESSION_ID=null;
+ document.documentElement.classList.remove('heli-auth-lock');el('heli-auth-root')?.remove();started=true;
+ window.dispatchEvent(new CustomEvent('heli-auth-ready'));
+ if(typeof originalOnload==='function')originalOnload.call(window,new Event('load'));
+ setCloudStatus('Modo local • dados guardados neste navegador; sem sincronização');
+}
+bootLocal();
 })();
