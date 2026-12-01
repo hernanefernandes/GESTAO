@@ -3498,7 +3498,7 @@ function findProductPrice() {
     const p = products.find(x => x.name === document.getElementById('vr-product').value);
     if (p) document.getElementById('vr-price').value = p.price;
     renderVrSelectedProduct(p);
-    if (p?.id && window.HELI_USER) refreshCurrentProductStock(p).catch(error => console.warn('[Stock] Consulta:', error.message || error));
+    if (p?.id && window.HELI_USER && !window.HELI_OFFLINE_MODE) refreshCurrentProductStock(p).catch(error => console.warn('[Stock] Consulta:', error.message || error));
     tryAutoRegisterVRSale();
 }
 async function tryAutoRegisterVRSale() {
@@ -3545,7 +3545,7 @@ async function addToVRCart() {
         const itemExistente = vrCart.find(item => item.name === name);
         const product = products.find(p => p.name === name);
         const qtyNoCarrinho = itemExistente ? itemExistente.qty : 0;
-        if (product?.id && product.track_stock !== false && window.HELI_USER) {
+        if (product?.id && product.track_stock !== false && window.HELI_USER && !window.HELI_OFFLINE_MODE) {
             try { await refreshCurrentProductStock(product); }
             catch (error) { return alert('Não foi possível confirmar o stock online: ' + (error.message || error)); }
         }
@@ -3658,7 +3658,7 @@ async function finalizeVRSale() {
     const cloudStockItems = [];
     for (const item of vrCart) {
         const product = products.find(p => p.name === item.name);
-        if (product?.id && product.track_stock !== false && window.HELI_USER) {
+        if (product?.id && product.track_stock !== false && window.HELI_USER && !window.HELI_OFFLINE_MODE) {
             try {
                 const current = await refreshCurrentProductStock(product);
                 if (current.quantity < item.qty) return alert(`Stock insuficiente para ${item.name}. Disponível neste local: ${current.quantity}`);
