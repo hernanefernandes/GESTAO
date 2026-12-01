@@ -1273,6 +1273,33 @@ html.heli-auth-lock body > *:not(#heli-auth-root){visibility:hidden!important}
         // UNIFICAÇÃO DE VERSÕES: Usaremos 'v52' para tudo
         let sales = JSON.parse(localStorage.getItem('multi_sales_v52')) || [];
         let products = JSON.parse(localStorage.getItem('multi_products_v52')) || [{ id: 1, name: "Produto Exemplo", price: 1000, cost: 500, stock: 10, img: "" }];
+        const HELI_GITHUB_CATALOG_URL = 'https://hernanefernandes.github.io/GESTAO/catalogo-produtos.json';
+        let heliGitHubCatalogTimer = null;
+        async function loadGitHubProductCatalog() {
+            try {
+                const response = await fetch(HELI_GITHUB_CATALOG_URL + '?v=' + Date.now(), { cache: 'no-store' });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const catalog = await response.json();
+                if (!Array.isArray(catalog.products)) return;
+                const remote = catalog.products.filter(p => p && p.id != null && String(p.name || '').trim())
+                    .map(p => ({ ...p, id: 'github-' + String(p.id), githubCatalog: true,
+                        name: String(p.name).trim(), price: Number(p.price) || 0, cost: Number(p.cost) || 0,
+                        stock: Number(p.stock) || 0, img: p.img || '', track_stock: p.track_stock !== false }));
+                products = products.filter(p => !p.githubCatalog).concat(remote);
+                localStorage.setItem('multi_products_v52', JSON.stringify(products));
+                if (typeof updateProductDatalist === 'function') updateProductDatalist();
+                if (typeof renderStockList === 'function') renderStockList();
+                if (typeof updateStockSelect === 'function') updateStockSelect();
+            } catch (error) {
+                console.warn('[Catálogo GitHub] Não foi possível actualizar:', error.message || error);
+            }
+        }
+        function startGitHubProductCatalogSync() {
+            if (heliGitHubCatalogTimer) clearInterval(heliGitHubCatalogTimer);
+            void loadGitHubProductCatalog();
+            heliGitHubCatalogTimer = setInterval(loadGitHubProductCatalog, 30000);
+        }
+        startGitHubProductCatalogSync();
         let employees = JSON.parse(localStorage.getItem('multi_employees_v52')) || [];
         let attendance = JSON.parse(localStorage.getItem('multi_attendance_v52')) || [];
         let payrollPayments = JSON.parse(localStorage.getItem('multi_payroll_payments_v52')) || [];
